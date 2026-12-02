@@ -7,11 +7,13 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { MESSAGES, waLink } from '../lib/whatsapp';
 
 const NAV = [
+  { href: '#tour', label: 'A Casa' },
   { href: '#cardapio', label: 'Cardápio' },
   { href: '#agenda', label: 'Agenda' },
   { href: '#som', label: 'Som & Sinuca' },
   { href: '#segundo-andar', label: '2º Andar' },
   { href: '#aniversario', label: 'Aniversário' },
+  { href: '#lista-vip', label: 'Lista VIP' },
 ];
 
 export function Header() {
@@ -36,7 +38,7 @@ export function Header() {
           <Logo className="h-14 w-auto sm:h-16" />
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Seções">
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Seções">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="text-sm font-semibold text-giz/80 transition-colors hover:text-ambar">
               {n.label}
@@ -59,7 +61,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-giz/20 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-giz/20 xl:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -81,7 +83,7 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-giz/10 bg-carvao/95 backdrop-blur-md lg:hidden"
+            className="overflow-hidden border-t border-giz/10 bg-carvao/95 backdrop-blur-md xl:hidden"
             aria-label="Seções"
           >
             <ul className="container-g flex flex-col py-3">

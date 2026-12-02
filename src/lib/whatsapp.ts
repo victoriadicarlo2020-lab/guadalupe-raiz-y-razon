@@ -5,7 +5,7 @@ export function waLink(message?: string, phone: string = SITE.whatsapp): string 
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-/** Link para compartilhar com qualquer contato/grupo (sem número definido). */
+/** Link que abre o WhatsApp pra escolher contato, grupo ou lista de transmissão. */
 export function waShareLink(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
