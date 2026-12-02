@@ -55,7 +55,17 @@ O site sempre tenta carregar `/data.json`. Se o arquivo não existir, usa os dad
 
 ## Tour pela casa
 
-A seção "Vem conhecer a nossa casinha" fica presa na tela enquanto a pessoa rola: as 13 fotos passam numa tira de filme 35mm com zoom lento (Ken Burns) e transição suave, e 5 cartões de fanzine acompanham cada parte da casa. Para trocar fotos ou textos, edite `src/data/tour.ts` (o campo `from`/`to` de cada capítulo diz quais fotos ele cobre). Quem tem "reduzir movimento" ligado no celular vê uma galeria simples.
+A seção "Vem conhecer a nossa casinha" fica presa na tela enquanto a pessoa rola: as 13 fotos passam numa tira de filme 35mm com zoom lento (Ken Burns) e transição suave, e 5 cartões de fanzine acompanham cada parte da casa. Quem prefere clicar em vez de rolar usa as setas Anterior/Próxima e as bolinhas embaixo do filme (no celular, elas ficam por cima da base da foto). Para trocar fotos ou textos, edite `src/data/tour.ts` (o campo `from`/`to` de cada capítulo diz quais fotos ele cobre). Quem tem "reduzir movimento" ligado no celular vê uma galeria simples.
+
+## Vitrola com som
+
+A vitrola toca grooves de verdade, sintetizados ao vivo no navegador com a Web Audio API (`src/lib/groove.ts`). Não tem nenhum arquivo de áudio:
+
+- **Cumbia Sound** (94 BPM): "boom-chick", güira, cowbell e acordeão nos contratempos, em Am / E7.
+- **Rap Nacional** (88 BPM): boom bap com swing, Rhodes em Cm9 / Abmaj7 e chiado de vinil.
+- **Brasilidades & Samba Rock** (108 BPM): tamborim, baixo sincopado e violão em Dm7 / G7.
+
+Play/Pause, volume (lembrado no navegador), mudo e um equalizador que lê o áudio real. O som só começa com um clique (regra dos navegadores), troca de estilo no começo do compasso seguinte e pausa sozinho quando a aba fica escondida. As faixas citadas na vitrola (Celso Piña, Sabotage, Jorge Ben Jor) são indicações do que toca no vinil da casa: o site não reproduz essas músicas.
 
 ## Lista VIP
 
