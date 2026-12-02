@@ -4,7 +4,7 @@ Landing page oficial do bar e espaço cultural **Guadalupe — Raíz y Razón**
 (Rua Visconde do Rio Branco, 710 – Centro, Ribeirão Preto – SP).
 
 Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React.
-As ilustrações (logo, sol, anfitrião, vitrola, mesa de sinuca, papel picado) são SVG feitos em código. As fotos reais da casa ficam em `public/images/tour/` (`01.jpg` a `13.jpg`), com miniaturas para o fundo desfocado em `public/images/tour/blur/`.
+As ilustrações (logo, sol, anfitrião, vitrola, papel picado) são SVG feitos em código, e a mesa de sinuca é desenhada em Canvas. As fotos reais da casa ficam em `public/images/tour/` (`01.jpg` a `13.jpg`), com miniaturas para o fundo desfocado em `public/images/tour/blur/`.
 
 O site é uma vitrine: não tem carrinho nem pedidos. O cardápio só mostra o que tem de bom e chama a pessoa pra colar no bar.
 
@@ -59,13 +59,24 @@ A seção "Vem conhecer a nossa casinha" fica presa na tela enquanto a pessoa ro
 
 ## Vitrola com som
 
-A vitrola toca grooves de verdade, sintetizados ao vivo no navegador com a Web Audio API (`src/lib/groove.ts`). Não tem nenhum arquivo de áudio:
+A vitrola toca grooves de verdade, sintetizados ao vivo no navegador com a Web Audio API (`src/lib/groove.ts`). Não tem nenhum arquivo de áudio nem sample de terceiros, então é 100% livre de direitos:
 
-- **Cumbia Sound** (94 BPM): "boom-chick", güira, cowbell e acordeão nos contratempos, em Am / E7.
-- **Rap Nacional** (88 BPM): boom bap com swing, Rhodes em Cm9 / Abmaj7 e chiado de vinil.
-- **Brasilidades & Samba Rock** (108 BPM): tamborim, baixo sincopado e violão em Dm7 / G7.
+- **Cumbia Sound** (96 BPM): "boom-chick", güira, cowbell, baixo dançante e órgão/teclado latino quente em Am | Dm | E7 | Am.
+- **Rap Nacional** (90 BPM): boom bap com swing, baixo grave, Rhodes lo-fi em Cm9 | Fm9 | Abmaj9 | G7#9 e chiado de vinil.
+- **Brasilidades & Samba Rock** (106 BPM): chimbal sincopado com swing, tamborim, baixo groovado e violão em Dm9 | G13 | Cmaj9 | A7(b13).
 
-Play/Pause, volume (lembrado no navegador), mudo e um equalizador que lê o áudio real. O som só começa com um clique (regra dos navegadores), troca de estilo no começo do compasso seguinte e pausa sozinho quando a aba fica escondida. As faixas citadas na vitrola (Celso Piña, Sabotage, Jorge Ben Jor) são indicações do que toca no vinil da casa: o site não reproduz essas músicas.
+Ao dar Play rola o "drop" da agulha com um chiadinho de vinil. A troca de estilo é instantânea, o volume é lembrado no navegador e o equalizador lê o áudio real. O som só começa com um clique (regra dos navegadores) e pausa sozinho quando a aba fica escondida. No iPhone o áudio é liberado no próprio toque e toca mesmo com a chave do silencioso ligada (nas versões do iOS que suportam). As faixas citadas na vitrola (Celso Piña, Sabotage, Jorge Ben Jor) são indicações do que toca no vinil da casa: o site não reproduz essas músicas.
+
+## Sinuca jogável
+
+A mesa da seção "Som & Sinuca" é um minigame em Canvas com física 2D própria (`src/lib/pool.ts` para a física e `src/components/game/PoolGame.tsx` para o desenho e os controles):
+
+- Com todas as bolas paradas, toque/clique na bola branca e arraste para trás: aparece a linha de mira pontilhada, a bola fantasma e o taco recuando conforme a força. Soltou, tacou.
+- Colisão elástica entre bolas, rebote nas tabelas, atrito até parar e 6 caçapas. Sons sintetizados (tacada, batida, caçapa) em `src/lib/sfx.ts`, com botão de mudo.
+- Bolas encaçapadas vão para a bandeja. Se a branca cair é falta: ela volta para a marca inicial.
+- Modos **Solo (Treino)** (conta tacadas) e **2 Jogadores (Local)** (troca a vez quando o jogador erra ou faz falta, cada um com sua bandeja). **Arrumar Bolas** recomeça.
+- Zerou a mesa: o anfitrião aparece com o convite para a mesa real e um botão para chamar a galera no WhatsApp.
+- No celular a mesa fica em pé. A página só deixa de rolar quando o dedo começa na bola branca.
 
 ## Lista VIP
 

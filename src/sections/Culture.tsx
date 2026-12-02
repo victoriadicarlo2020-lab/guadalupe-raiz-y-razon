@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
-import { PoolTable } from '../components/art/PoolTable';
 import { Turntable } from '../components/art/Turntable';
+import { PoolGame } from '../components/game/PoolGame';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { Equalizer } from '../components/ui/Equalizer';
 import { HostTip } from '../components/ui/HostTip';
@@ -12,16 +12,8 @@ import { GROOVE_BPM, type GrooveStyle } from '../lib/groove';
 import { useGroove } from '../lib/useGroove';
 import { MESSAGES, waLink } from '../lib/whatsapp';
 
-const POT_LINES = [
-  'Mesa arrumada. Mira na bola 1 e manda ver.',
-  'Encaçapou uma! Tá aquecendo…',
-  'Duas! Já pode desafiar alguém no balcão.',
-  'Três de uma vez?! Joga muito.',
-];
-
 export function Culture() {
   const [vibeIdx, setVibeIdx] = useState(0);
-  const [potted, setPotted] = useState(0);
   const vibe = VIBES[vibeIdx];
   const groove = useGroove(vibe.id as GrooveStyle);
   const playing = groove.playing;
@@ -145,28 +137,29 @@ export function Culture() {
         </div>
 
         {/* Sinuca */}
-        <div className="mt-24 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="section-kicker">🎱 a mesa mais disputada do Centro</p>
-            <h3 className="mt-1 font-display text-5xl leading-[0.9] tracking-wide sm:text-6xl">Sinuca raiz, desafio valendo rodada</h3>
-            <p className="mt-4 text-giz/75">
-              Pano vermelho, giz no taco e aquela torcida da galera em volta. Treina aqui na mesa virtual — clica pra dar a tacada —
-              e depois vem provar no feltro de verdade.
-            </p>
-            <p className="mt-4 font-marker text-lg text-ambar" aria-live="polite">
-              {potted >= 9 ? 'Limpou a mesa! Agora quero ver aqui no bar 😎' : POT_LINES[Math.min(potted, POT_LINES.length - 1)]}
-            </p>
-            <a href={waLink(MESSAGES.sinuca)} target="_blank" rel="noopener noreferrer" className="btn-whats mt-6">
-              <WhatsAppIcon className="h-5 w-5" />
-              Topo o desafio
-            </a>
+        <div className="mt-24">
+          <div className="grid items-end gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <p className="section-kicker">🎱 a mesa mais disputada do Centro</p>
+              <h3 className="mt-1 font-display text-5xl leading-[0.9] tracking-wide sm:text-6xl">Sinuca raiz, desafio valendo rodada</h3>
+              <p className="mt-4 max-w-2xl text-giz/75">
+                Pano vermelho, giz no taco e aquela torcida da galera em volta. Treina aqui na mesa virtual — toca na bola branca, puxa
+                pra trás pra mirar e solta pra dar a tacada — e depois vem provar no feltro de verdade.
+              </p>
+            </div>
+            <div className="lg:justify-self-end">
+              <a href={waLink(MESSAGES.sinuca)} target="_blank" rel="noopener noreferrer" className="btn-whats">
+                <WhatsAppIcon className="h-5 w-5" />
+                Topo o desafio
+              </a>
+            </div>
           </div>
-          <div>
-            <PoolTable onPot={setPotted} />
-            <HostTip className="mt-6">
-              Quem perde na sinuca paga a próxima breja. Regra antiga, ninguém nunca reclamou… de quem ganhou. 😂
-            </HostTip>
+          <div className="mt-8">
+            <PoolGame />
           </div>
+          <HostTip className="mt-6">
+            Quem perde na sinuca paga a próxima breja. Regra antiga, ninguém nunca reclamou… de quem ganhou. 😂
+          </HostTip>
         </div>
       </div>
     </section>
