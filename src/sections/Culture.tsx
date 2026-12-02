@@ -1,11 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { PoolTable } from '../components/art/PoolTable';
 import { Turntable } from '../components/art/Turntable';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
+import { Equalizer } from '../components/ui/Equalizer';
 import { HostTip } from '../components/ui/HostTip';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { VIBES } from '../data/vibes';
+import { GROOVE_BPM, type GrooveStyle } from '../lib/groove';
+import { useGroove } from '../lib/useGroove';
 import { MESSAGES, waLink } from '../lib/whatsapp';
 
 const POT_LINES = [
@@ -17,9 +21,12 @@ const POT_LINES = [
 
 export function Culture() {
   const [vibeIdx, setVibeIdx] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [potted, setPotted] = useState(0);
   const vibe = VIBES[vibeIdx];
+  const groove = useGroove(vibe.id as GrooveStyle);
+  const playing = groove.playing;
+  const VolIcon = groove.muted || groove.volume === 0 ? VolumeX : groove.volume < 0.5 ? Volume1 : Volume2;
+  const accent = vibe.color === '#167A4B' ? '#3DDC84' : vibe.color;
 
   return (
     <section id="som" className="relative overflow-hidden py-20 sm:py-28" aria-labelledby="som-titulo">
@@ -28,13 +35,54 @@ export function Culture() {
         <SectionHeading
           kicker="som, sinuca e resenha"
           title={<span id="som-titulo">O vinil não para, a mesa também não</span>}
-          intro="Escolhe a vibe e solta o bolachão. Cada noite a casa tem uma trilha — e cada trilha pede uma bebida."
+          intro="Escolhe a vibe e solta o bolachão: o groove é tocado ao vivo, gerado aqui mesmo no teu navegador. Cada noite a casa tem uma trilha — e cada trilha pede uma bebida."
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Vitrola */}
           <div>
-            <Turntable vibe={vibe} playing={playing} onToggle={() => setPlaying((p) => !p)} className="w-full drop-shadow-2xl" />
+            <Turntable vibe={vibe} playing={playing} onToggle={groove.toggle} className="w-full drop-shadow-2xl" />
+
+            {/* controles de áudio */}
+            <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-giz/10 bg-carvao/70 p-3 sm:p-4">
+              <button
+                type="button"
+                onClick={groove.toggle}
+                disabled={!groove.supported}
+                aria-pressed={playing}
+                className="grid h-14 w-14 shrink-0 place-items-center rounded-full text-carvao shadow-lg transition hover:scale-105 active:scale-95 disabled:opacity-40"
+                style={{ backgroundColor: accent }}
+                aria-label={playing ? 'Pausar o som' : `Tocar o groove de ${vibe.name}`}
+              >
+                {playing ? <Pause className="h-6 w-6" fill="currentColor" /> : <Play className="ml-0.5 h-6 w-6" fill="currentColor" />}
+              </button>
+              <Equalizer getAnalyser={groove.analyser} playing={playing} color={accent} className="h-12 min-w-[120px] flex-1" />
+              <div className="flex w-full items-center gap-2 sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => groove.setMuted(!groove.muted)}
+                  className="grid h-10 w-10 place-items-center rounded-full text-giz/80 hover:text-ambar"
+                  aria-label={groove.muted ? 'Ativar som' : 'Silenciar'}
+                >
+                  <VolIcon className="h-5 w-5" />
+                </button>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={groove.muted ? 0 : groove.volume}
+                  onChange={(e) => {
+                    groove.setVolume(Number(e.target.value));
+                    groove.setMuted(false);
+                  }}
+                  aria-label="Volume"
+                  className="h-2 w-full cursor-pointer sm:w-32"
+                  style={{ accentColor: accent }}
+                />
+              </div>
+            </div>
+            {!groove.supported && <p className="mt-2 text-xs text-giz/50">Teu navegador não suporta áudio interativo — mas a vitrola gira mesmo assim.</p>}
             <div className="mt-5 flex flex-wrap gap-2" role="radiogroup" aria-label="Escolha a vibe sonora">
               {VIBES.map((v, i) => (
                 <button
@@ -42,9 +90,9 @@ export function Culture() {
                   type="button"
                   role="radio"
                   aria-checked={i === vibeIdx}
-                  onClick={() => {
+                    onClick={() => {
                     setVibeIdx(i);
-                    setPlaying(true);
+                    if (!playing) void groove.play(v.id as GrooveStyle);
                   }}
                   className="rounded-full border-2 px-4 py-2 font-display text-xl tracking-wide transition"
                   style={
@@ -69,29 +117,16 @@ export function Culture() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 items-end gap-1" aria-hidden="true">
-                    {[0, 1, 2, 3, 4].map((b) => (
-                      <span
-                        key={b}
-                        className="eq-bar block w-1.5 rounded-sm"
-                        style={{
-                          height: '100%',
-                          backgroundColor: vibe.color,
-                          animationDelay: `${b * 0.12}s`,
-                          animationPlayState: playing ? 'running' : 'paused',
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-giz/60">
-                    {playing ? 'Tocando agora na casa' : 'Vinil pausado'}
-                  </p>
-                </div>
-                <h3 className="mt-4 font-display text-4xl tracking-wide sm:text-5xl" style={{ color: vibe.color === '#167A4B' ? '#3DDC84' : vibe.color }}>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-giz/60">
+                  <span className={`h-2 w-2 rounded-full ${playing ? 'animate-pulse' : ''}`} style={{ backgroundColor: playing ? accent : '#555' }} />
+                  {playing ? `Groove ao vivo · ${GROOVE_BPM[vibe.id as GrooveStyle]} BPM` : 'Aperta o play pra soltar o som'}
+                </p>
+                <h3 className="mt-4 font-display text-4xl tracking-wide sm:text-5xl" style={{ color: accent }}>
                   {vibe.name}
                 </h3>
-                <p className="mt-2 text-lg font-semibold">♪ {vibe.track}</p>
+                <p className="mt-2 text-sm text-giz/60">
+                  Na casa, no vinil: <span className="text-base font-semibold text-giz">♪ {vibe.track}</span>
+                </p>
                 <p className="mt-3 text-giz/75">{vibe.mood}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {vibe.artists.map((a) => (
