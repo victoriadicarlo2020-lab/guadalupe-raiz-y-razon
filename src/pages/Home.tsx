@@ -8,6 +8,8 @@ import { Header } from '../sections/Header';
 import { Hero } from '../sections/Hero';
 import { MenuSection } from '../sections/MenuSection';
 import { Pillars } from '../sections/Pillars';
+import { Tour } from '../sections/Tour';
+import { VipList } from '../sections/VipList';
 
 export default function Home() {
   return (
@@ -18,12 +20,14 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Tour />
         <Pillars />
         <MenuSection />
         <Agenda />
         <Culture />
         <Collective />
         <Birthday />
+        <VipList />
       </main>
       <Footer />
       <FloatingWhats />

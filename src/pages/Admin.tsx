@@ -13,6 +13,7 @@ import {
   Trash2,
   Upload,
   UtensilsCrossed,
+  Users,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -31,9 +32,10 @@ import {
 import { uid } from '../lib/format';
 import { getOpenStatus } from '../lib/hours';
 import { parseSiteData, useSiteData } from '../lib/store';
+import { VipPanel } from './admin/VipPanel';
 
 const SESSION_KEY = 'guadalupe:admin-session';
-type Tab = 'horarios' | 'cardapio' | 'agenda' | 'backup';
+type Tab = 'horarios' | 'cardapio' | 'agenda' | 'vip' | 'backup';
 
 const input = 'w-full rounded-lg border border-giz/15 bg-carvao px-3 py-2 text-sm text-giz placeholder:text-giz/30 focus:border-ambar focus:outline-none';
 const label = 'mb-1 block text-xs font-bold uppercase tracking-wider text-giz/50';
@@ -500,6 +502,7 @@ export default function Admin() {
     { id: 'cardapio', label: 'Cardápio', icon: <UtensilsCrossed className="h-4 w-4" /> },
     { id: 'agenda', label: 'Agenda', icon: <CalendarDays className="h-4 w-4" /> },
     { id: 'horarios', label: 'Horários', icon: <Clock className="h-4 w-4" /> },
+    { id: 'vip', label: 'Lista VIP & Divulgação', icon: <Users className="h-4 w-4" /> },
     { id: 'backup', label: 'Publicar / Backup', icon: <Download className="h-4 w-4" /> },
   ];
 
@@ -553,6 +556,7 @@ export default function Admin() {
         {tab === 'horarios' && <HoursEditor draft={draft} setDraft={setDraft} />}
         {tab === 'cardapio' && <MenuEditor draft={draft} setDraft={setDraft} />}
         {tab === 'agenda' && <EventsEditor draft={draft} setDraft={setDraft} />}
+        {tab === 'vip' && <VipPanel data={data} />}
         {tab === 'backup' && (
           <BackupPanel
             draft={draft}
@@ -566,7 +570,7 @@ export default function Admin() {
         )}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-giz/10 bg-carvao/95 backdrop-blur">
+      <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-giz/10 bg-carvao/95 backdrop-blur ${tab === 'vip' ? 'hidden' : ''}`}>
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3">
           <p className="text-sm text-giz/60" aria-live="polite">
             {toast || (dirty ? '● Alterações não salvas' : 'Tudo salvo ✔')}

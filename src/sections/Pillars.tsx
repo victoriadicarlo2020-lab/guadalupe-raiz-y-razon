@@ -39,7 +39,7 @@ const PILLARS = [
 
 export function Pillars() {
   return (
-    <section className="py-20 sm:py-28" aria-labelledby="pilares-titulo">
+    <section id="depois-do-tour" className="py-20 sm:py-28" aria-labelledby="pilares-titulo">
       <div className="container-g">
         <SectionHeading
           kicker="pergunta boa, resposta melhor"
