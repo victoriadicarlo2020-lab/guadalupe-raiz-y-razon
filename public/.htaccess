@@ -1,0 +1,15 @@
+# Fallback de SPA para Hostinger / Apache
+# Faz /admin (e qualquer rota do React) abrir o index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Nunca guardar data.json em cache (agenda e cardápio atualizam na hora)
+<FilesMatch "data\.json$">
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+</FilesMatch>
